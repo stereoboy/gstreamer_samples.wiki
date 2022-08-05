@@ -1,5 +1,9 @@
 Welcome to the gstreamer_examples wiki!
 
+## References
+### Audio
+* https://stackoverflow.com/questions/2715257/moving-audio-over-a-local-network-using-gstreamer
+
 ## Remote
 * Check Video Format
 ```sh
