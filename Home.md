@@ -50,3 +50,5 @@ rtpjpegpay ! udpsink host=192.168.0.212 port=<port_no>
 gst-launch-1.0 udpsrc port=<port_no> ! application/x-rtp,encoding-name=JPEG,payload=26 ! \
 rtpjpegdepay ! jpegdec ! autovideosink
 ```
+## WEB
+* https://gist.github.com/tetkuz/0c038321d05586841897
