@@ -1,10 +1,12 @@
 Welcome to the gstreamer_examples wiki!
 
-## References
-### Audio
+# References
+## Audio
 * https://stackoverflow.com/questions/2715257/moving-audio-over-a-local-network-using-gstreamer
+### Audio Noise Reduction
+* https://github.com/nicolargo/gstpipelinearena/blob/master/audio-noise-reduction.sh
 
-## Remote
+# Remote
 * Check Video Format
 ```sh
 v4l2-ctl --dev=/dev/video<video_no>  --list-formats-ext
