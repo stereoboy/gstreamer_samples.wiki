@@ -6,6 +6,13 @@ Welcome to the gstreamer_examples wiki!
 ### Audio Noise Reduction
 * https://github.com/nicolargo/gstpipelinearena/blob/master/audio-noise-reduction.sh
 
+# For HDMI UVC Converter (USB HDMI Capture)
+* Cable Matters
+* HDtop Video Capture
+```
+gst-launch-1.0 -v v4l2src device=/dev/video2 ! video/x-raw,  width=1920, height=1080, framerate=60/1, pixel-aspect-ratio=1/1  ! \
+  autovideosink
+```
 # Remote
 * Check Video Format
 ```sh
