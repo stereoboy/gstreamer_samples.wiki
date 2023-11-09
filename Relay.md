@@ -21,11 +21,22 @@ python3 ./tcp_streaming_mixed_delegate_udp.py -R 192.168.0.2 -p 5008
 python3 ./udp_streaming_mixed_jpeg_audio_receiver.py -p 5008
 ```
 ### Test (on WAN)
-* Sender
+* Sender (`192.168.0.13`)
 ```
 python3 ./udp_streaming_mixed_jpeg_audio_sender.py -H 54.193.231.0
 ```
-* Relay Server
+* Relay Server (`54.193.231.0` on AWS)
+  * `172.31.13.19` is internal IP of AWS EC2
+  * `221.150.237.133` is WAN IP the router of the receiver
+    * Setup of Port forwarding is already set
 ```
-
+python3 ./udp_streaming_mixed_relay_tcp.py -H 172.31.13.19 -S 221.150.237.133
+```
+* Delegate (`192.168.0.2`)
+```
+python3 ./tcp_streaming_mixed_delegate_udp.py -R 54.193.231.0
+```
+* Receiver ('192.168.0.2')
+```
+python3 ./udp_streaming_mixed_jpeg_audio_receiver.py
 ```
