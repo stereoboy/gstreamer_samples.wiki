@@ -1,4 +1,6 @@
-##
+## Relay Server
+
+## Relay Server and Delegate
 
 
 ### Local Test (in Local Network)
@@ -18,3 +20,4 @@ python3 ./tcp_streaming_mixed_delegate_udp.py -R 192.168.0.2 -p 5008
 ```
 python3 ./udp_streaming_mixed_jpeg_audio_receiver.py -p 5008
 ```
+### Test (on WAN)
