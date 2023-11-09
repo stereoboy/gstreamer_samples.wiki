@@ -36,7 +36,7 @@ python3 ./udp_streaming_mixed_relay_tcp.py -H 172.31.13.19 -S 221.150.237.133
 ```
 python3 ./tcp_streaming_mixed_delegate_udp.py -R 54.193.231.0
 ```
-* Receiver ('192.168.0.2')
+* Receiver (`192.168.0.2`)
 ```
 python3 ./udp_streaming_mixed_jpeg_audio_receiver.py
 ```
