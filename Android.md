@@ -1,5 +1,11 @@
 ####
 Android
+```
+gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:tasks --all
+
+
+
+```
 
 ```
 gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:clean
