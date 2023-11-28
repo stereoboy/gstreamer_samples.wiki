@@ -1,6 +1,7 @@
 ## Setup
 * Download Matching Platform
   * https://gstreamer.freedesktop.org/download/#Android
+  * v21 Lollipop for `v1.22.7`
 * Edit settings
 ```diff
 gstreamer_samples/android (main)$ git diff ./gradle.properties
