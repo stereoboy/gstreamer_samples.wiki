@@ -1,4 +1,40 @@
+## Setup
+* Download Matching Platform
+  * https://gstreamer.freedesktop.org/download/#Android
+* Edit settings
+```diff
+gstreamer_samples/android (main)$ git diff ./gradle.properties
+diff --git a/android/gradle.properties b/android/gradle.properties
+index 846354f..af23d7d 100644
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,4 +1,4 @@
+ # references
+ # - https://tomgregory.com/gradle-project-properties-best-practices/
+ #
+-gstAndroidRoot=
++gstAndroidRoot=/home/rofox/work2/gst-android-1.22.7
+
+```
+```diff
+gstreamer_samples/android (main)$ git diff ./local.properties
+diff --git a/android/local.properties b/android/local.properties
+index bf3d326..d6beec7 100644
+--- a/android/local.properties
++++ b/android/local.properties
+@@ -4,6 +4,6 @@
+ # Location of the SDK. This is only used by Gradle.
+ # For customization when using a Version Control System, please read the
+ # header note.
+-#Wed Aug 17 19:45:46 KST 2022
+-ndk.dir=
+-sdk.dir=
++#Tue Nov 28 17:09:13 KST 2023
++sdk.dir=/home/rofox/Android/Sdk
++ndk.dir=/home/rofox/Android/Sdk/ndk/21.4.7075529
+```
 ####
+
 Android
 ```
 gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:tasks --all
@@ -20,5 +56,53 @@ gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:build
 ```
 ```
 gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:externalNativeBuildDebug
+
+```
+
+## Trouble Shooting
+* minSdkVersion
+```
+gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:externalNativeBuildDebug
+
+> Task :stereo-video-udp:externalNativeBuildDebug
+Build stereo-video-viewer-udp arm64-v8a
+[arm64-v8a] Compile++      : stereo-video-viewer-udp <= stereo-video-viewer-udp.cpp
+[arm64-v8a] Compile++      : stereo-video-viewer-udp <= dummy.cpp
+GStreamer      : [GEN] => gst-android-build/arm64-v8a/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/arm64-v8a/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/arm64-v8a/libgstreamer_android.so
+Done mkdir
+Done cp
+[arm64-v8a] SharedLibrary  : libstereo-video-viewer-udp.so
+Build stereo-video-viewer-udp armeabi-v7a
+[armeabi-v7a] Compile++ thumb: stereo-video-viewer-udp <= stereo-video-viewer-udp.cpp
+[armeabi-v7a] Compile++ thumb: stereo-video-viewer-udp <= dummy.cpp
+GStreamer      : [GEN] => gst-android-build/armeabi-v7a/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/armeabi-v7a/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/armeabi-v7a/libgstreamer_android.so
+/home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/webrtc-audio-processing-0.2/_builddir/../webrtc/modules/audio_processing/intelligibility/intelligibility_utils.cc:36: error: undefined reference to 'rand'
+/home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/srt-1.4.3/srtcore/api.cpp:204: error: undefined reference to 'srand'
+/home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/srt-1.4.3/srtcore/api.cpp:206: error: undefined reference to 'rand'
+/home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/srt-1.4.3/srtcore/core.h:403: error: undefined reference to 'srand'
+/home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/srt-1.4.3/srtcore/core.h:404: error: undefined reference to 'rand'
+/home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/srt-1.4.3/srtcore/congctl.cpp:529: error: undefined reference to 'srand'
+
+...
+
+  /home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/glib-2.74.4/_builddir/../glib/gstrfuncs.c:1267: error: undefined reference to 'strtoll_l'
+  /home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/glib-2.74.4/_builddir/../glib/gutils.c:3170: error: undefined reference to 'getauxval'
+  /home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/glib-2.74.4/_builddir/../glib/gspawn.c:2535: error: undefined reference to 'signal'
+  /home/nirbheek/projects/repos/cerbero.git/1.22/build/sources/android_universal/armv7/glib-2.74.4/_builddir/../glib/gnulib/vasnprintf.c:1691: error: undefined reference to '__ctype_get_mb_cur_max'
+  clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+  make: *** [/home/rofox/work2/gst-android-1.22.7/armv7/share/gst-android/ndk-build//gstreamer-1.0.mk:234: buildsharedlibrary_armeabi-v7a] Error 1
+
+
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 9s
+3 actionable tasks: 1 executed, 2 up-to-date
 
 ```
