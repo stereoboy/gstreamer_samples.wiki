@@ -51,31 +51,6 @@ index 8ca417e..73ec662 100644
          versionCode 1
          versionName "1.0"
 ```
-####
-
-Android
-```
-gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:tasks --all
-
-
-
-```
-
-```
-gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:clean
-
-
-
-```
-
-```
-gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:build
-
-```
-```
-gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:externalNativeBuildDebug
-
-```
 
 ## Trouble Shooting
 * mismatching minSdkVersion
