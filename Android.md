@@ -61,7 +61,8 @@ gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:externalNativeBuil
 ```
 
 ## Trouble Shooting
-* minSdkVersion
+* mismatching minSdkVersion
+  * https://discuss.cocos2d-x.org/t/ccconsole-cpp-738-error-undefined-reference-to-rand/25298/5
 ```
 gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:externalNativeBuildDebug
 
