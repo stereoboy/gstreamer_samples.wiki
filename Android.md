@@ -34,6 +34,23 @@ index bf3d326..d6beec7 100644
 +sdk.dir=/home/rofox/Android/Sdk
 +ndk.dir=/home/rofox/Android/Sdk/ndk/21.4.7075529
 ```
+```diff
+gstreamer_samples/android (main)$ git diff ./stereo-video-udp/build.gradle
+diff --git a/android/stereo-video-udp/build.gradle b/android/stereo-video-udp/build.gradle
+index 8ca417e..73ec662 100644
+--- a/android/stereo-video-udp/build.gradle
++++ b/android/stereo-video-udp/build.gradle
+@@ -6,8 +6,8 @@ android {
+ 
+     defaultConfig {
+         applicationId "org.freedesktop.gstreamer.examples.stereo_video_viewer_udp"
+-        minSdkVersion 15
+-        targetSdkVersion 15
++        minSdkVersion 21
++        targetSdkVersion 21
+         versionCode 1
+         versionName "1.0"
+```
 ####
 
 Android
