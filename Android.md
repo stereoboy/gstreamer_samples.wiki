@@ -100,3 +100,109 @@ BUILD FAILED in 9s
 3 actionable tasks: 1 executed, 2 up-to-date
 
 ```
+
+```
+gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:externalNativeBuildDebug
+
+> Configure project :
+task clean defined
+subproject name = android-tutorial-5
+subproject name = stereo-video-udp
+
+> Configure project :stereo-video-udp
+stereo-video-udp:cleanWorkAround() defined
+
+> Task :stereo-video-udp:externalNativeBuildDebug
+Build stereo-video-viewer-udp arm64-v8a
+[arm64-v8a] Compile++      : stereo-video-viewer-udp <= stereo-video-viewer-udp.cpp
+[arm64-v8a] Compile++      : stereo-video-viewer-udp <= dummy.cpp
+GStreamer      : [GEN] => gst-android-build/arm64-v8a/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/arm64-v8a/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/arm64-v8a/libgstreamer_android.so
+Done mkdir
+Done cp
+[arm64-v8a] Prebuilt       : libgstreamer_android.so <= gst-android-build/arm64-v8a/
+[arm64-v8a] Prebuilt       : libc++_shared.so <= <NDK>/sources/cxx-stl/llvm-libc++/libs/arm64-v8a/
+[arm64-v8a] SharedLibrary  : libstereo-video-viewer-udp.so
+Build stereo-video-viewer-udp armeabi-v7a
+[armeabi-v7a] Compile++ thumb: stereo-video-viewer-udp <= stereo-video-viewer-udp.cpp
+[armeabi-v7a] Compile++ thumb: stereo-video-viewer-udp <= dummy.cpp
+GStreamer      : [GEN] => gst-android-build/armeabi-v7a/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/armeabi-v7a/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/armeabi-v7a/libgstreamer_android.so
+Done mkdir
+Done cp
+[armeabi-v7a] Prebuilt       : libgstreamer_android.so <= gst-android-build/armeabi-v7a/
+[armeabi-v7a] Prebuilt       : libc++_shared.so <= <NDK>/sources/cxx-stl/llvm-libc++/libs/armeabi-v7a/
+[armeabi-v7a] SharedLibrary  : libstereo-video-viewer-udp.so
+Build stereo-video-viewer-udp x86
+[x86] Compile++      : stereo-video-viewer-udp <= stereo-video-viewer-udp.cpp
+[x86] Compile++      : stereo-video-viewer-udp <= dummy.cpp
+GStreamer      : [GEN] => gst-android-build/x86/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/x86/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/x86/libgstreamer_android.so
+Done mkdir
+Done cp
+[x86] Prebuilt       : libgstreamer_android.so <= gst-android-build/x86/
+[x86] Prebuilt       : libc++_shared.so <= <NDK>/sources/cxx-stl/llvm-libc++/libs/x86/
+[x86] SharedLibrary  : libstereo-video-viewer-udp.so
+Build stereo-video-viewer-udp x86_64
+[x86_64] Compile++      : stereo-video-viewer-udp <= stereo-video-viewer-udp.cpp
+[x86_64] Compile++      : stereo-video-viewer-udp <= dummy.cpp
+GStreamer      : [GEN] => gst-android-build/x86_64/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/x86_64/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/x86_64/libgstreamer_android.so
+Done mkdir
+Done cp
+[x86_64] Prebuilt       : libgstreamer_android.so <= gst-android-build/x86_64/
+[x86_64] Prebuilt       : libc++_shared.so <= <NDK>/sources/cxx-stl/llvm-libc++/libs/x86_64/
+[x86_64] SharedLibrary  : libstereo-video-viewer-udp.so
+
+BUILD SUCCESSFUL in 19s
+3 actionable tasks: 2 executed, 1 up-to-date
+```
+```
+gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:installDebug
+
+> Configure project :
+task clean defined
+subproject name = android-tutorial-5
+subproject name = stereo-video-udp
+
+> Configure project :stereo-video-udp
+stereo-video-udp:cleanWorkAround() defined
+
+> Task :stereo-video-udp:externalNativeBuildDebug
+Build stereo-video-viewer-udp arm64-v8a
+GStreamer      : [GEN] => gst-android-build/arm64-v8a/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/arm64-v8a/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/arm64-v8a/libgstreamer_android.so
+Done mkdir
+Done cp
+Build stereo-video-viewer-udp armeabi-v7a
+GStreamer      : [GEN] => gst-android-build/armeabi-v7a/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/armeabi-v7a/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/armeabi-v7a/libgstreamer_android.so
+Done mkdir
+Done cp
+Build stereo-video-viewer-udp x86
+GStreamer      : [GEN] => gst-android-build/x86/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/x86/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/x86/libgstreamer_android.so
+Done mkdir
+Done cp
+Build stereo-video-viewer-udp x86_64
+GStreamer      : [GEN] => gst-android-build/x86_64/gstreamer_android.c
+GStreamer      : [COMPILE] => gst-android-build/x86_64/gstreamer_android.c
+GStreamer      : [LINK] => gst-android-build/x86_64/libgstreamer_android.so
+Done mkdir
+Done cp
+
+> Task :stereo-video-udp:installDebug
+Installing APK 'stereo-video-udp-debug.apk' on 'Quest 2 - 12' for stereo-video-udp:debug
+Installing APK 'stereo-video-udp-debug.apk' on 'Pixel 7 - 13' for stereo-video-udp:debug
+Installed on 2 devices.
+
+BUILD SUCCESSFUL in 27s
+31 actionable tasks: 2 executed, 29 up-to-date
+```
