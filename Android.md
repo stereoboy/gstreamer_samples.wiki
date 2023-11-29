@@ -206,3 +206,78 @@ Installed on 2 devices.
 BUILD SUCCESSFUL in 27s
 31 actionable tasks: 2 executed, 29 up-to-date
 ```
+```
+gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:cleanAll
+
+> Configure project :
+task clean defined
+subproject name = android-tutorial-5
+subproject name = stereo-video-udp
+
+> Configure project :stereo-video-udp
+stereo-video-udp:cleanWorkAround() defined
+
+> Task :stereo-video-udp:externalNativeBuildCleanDebug
+Clean gstreamer_android armeabi-v7a,stereo-video-viewer-udp armeabi-v7a
+[armeabi-v7a] Clean          : android_support [armeabi-v7a]
+[armeabi-v7a] Clean          : c++_shared [armeabi-v7a]
+[armeabi-v7a] Clean          : c++_static [armeabi-v7a]
+[armeabi-v7a] Clean          : c++abi [armeabi-v7a]
+[armeabi-v7a] Clean          : gstreamer_android [armeabi-v7a]
+[armeabi-v7a] Clean          : stereo-video-viewer-udp [armeabi-v7a]
+[armeabi-v7a] Clean          : unwind [armeabi-v7a]
+Clean gstreamer_android arm64-v8a,stereo-video-viewer-udp arm64-v8a
+[arm64-v8a] Clean          : c++_shared [arm64-v8a]
+[arm64-v8a] Clean          : c++_static [arm64-v8a]
+[arm64-v8a] Clean          : c++abi [arm64-v8a]
+[arm64-v8a] Clean          : gstreamer_android [arm64-v8a]
+[arm64-v8a] Clean          : stereo-video-viewer-udp [arm64-v8a]
+Clean gstreamer_android x86,stereo-video-viewer-udp x86
+[x86] Clean          : android_support [x86]
+[x86] Clean          : c++_shared [x86]
+[x86] Clean          : c++_static [x86]
+[x86] Clean          : c++abi [x86]
+[x86] Clean          : gstreamer_android [x86]
+[x86] Clean          : stereo-video-viewer-udp [x86]
+Clean gstreamer_android x86_64,stereo-video-viewer-udp x86_64
+[x86_64] Clean          : c++_shared [x86_64]
+[x86_64] Clean          : c++_static [x86_64]
+[x86_64] Clean          : c++abi [x86_64]
+[x86_64] Clean          : gstreamer_android [x86_64]
+[x86_64] Clean          : stereo-video-viewer-udp [x86_64]
+
+> Task :stereo-video-udp:externalNativeBuildCleanRelease
+Clean gstreamer_android armeabi-v7a,stereo-video-viewer-udp armeabi-v7a
+[armeabi-v7a] Clean          : android_support [armeabi-v7a]
+[armeabi-v7a] Clean          : c++_shared [armeabi-v7a]
+[armeabi-v7a] Clean          : c++_static [armeabi-v7a]
+[armeabi-v7a] Clean          : c++abi [armeabi-v7a]
+[armeabi-v7a] Clean          : gstreamer_android [armeabi-v7a]
+[armeabi-v7a] Clean          : stereo-video-viewer-udp [armeabi-v7a]
+[armeabi-v7a] Clean          : unwind [armeabi-v7a]
+Clean gstreamer_android arm64-v8a,stereo-video-viewer-udp arm64-v8a
+[arm64-v8a] Clean          : c++_shared [arm64-v8a]
+[arm64-v8a] Clean          : c++_static [arm64-v8a]
+[arm64-v8a] Clean          : c++abi [arm64-v8a]
+[arm64-v8a] Clean          : gstreamer_android [arm64-v8a]
+[arm64-v8a] Clean          : stereo-video-viewer-udp [arm64-v8a]
+Clean gstreamer_android x86,stereo-video-viewer-udp x86
+[x86] Clean          : android_support [x86]
+[x86] Clean          : c++_shared [x86]
+[x86] Clean          : c++_static [x86]
+[x86] Clean          : c++abi [x86]
+[x86] Clean          : gstreamer_android [x86]
+[x86] Clean          : stereo-video-viewer-udp [x86]
+Clean gstreamer_android x86_64,stereo-video-viewer-udp x86_64
+[x86_64] Clean          : c++_shared [x86_64]
+[x86_64] Clean          : c++_static [x86_64]
+[x86_64] Clean          : c++abi [x86_64]
+[x86_64] Clean          : gstreamer_android [x86_64]
+[x86_64] Clean          : stereo-video-viewer-udp [x86_64]
+
+> Task :stereo-video-udp:cleanAll
+stereo-video-udp:cleanAll doLast() completed
+
+BUILD SUCCESSFUL in 20s
+4 actionable tasks: 4 executed
+```
