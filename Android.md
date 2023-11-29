@@ -100,7 +100,7 @@ BUILD FAILED in 9s
 3 actionable tasks: 1 executed, 2 up-to-date
 
 ```
-
+## Build With Command Line
 ```
 gstreamer_samples/android (main)$ ./gradlew :stereo-video-udp:externalNativeBuildDebug
 
