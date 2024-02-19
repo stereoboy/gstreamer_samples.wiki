@@ -7,5 +7,5 @@
 
 
 ```
-
+gstreamer/subprojects/gst-examples/webrtc/sendrecv/gst# GST_DEBUG=3 python3 ./webrtc_sendrecv.py --our-id 1234 --peer-id 6733
 ```
