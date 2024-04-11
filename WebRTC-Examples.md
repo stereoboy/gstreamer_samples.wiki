@@ -10,6 +10,7 @@
 
 * https://github.com/GStreamer/gstreamer/blob/main/subprojects/gst-examples/webrtc/sendrecv/gst/webrtc_sendrecv.py
 ```
+git clone https://github.com/GStreamer/gstreamer
 cd gstreamer
 git checkout 1.20.3 -b 1.20.3
 ```
