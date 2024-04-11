@@ -19,6 +19,17 @@ sh docker/run_docker.ubuntu_24.04.sh
 ```
 ```
 cd gstreamer/subprojects/gst-examples/webrtc/sendrecv/gst
+```
+### `webrtc-sendrecv` (C)
+```
+make
+"gcc" -O0 -ggdb -Wall -fno-omit-frame-pointer -pthread -I/usr/include/gstreamer-1.0 -I/usr/include/orc-0.4 -I/usr/include/gstreamer-1.0 -I/usr/include/x86_64-linux-gnu -I/usr/include/json-glib-1.0 -I/usr/include/libsoup-2.4 -I/usr/include/libxml2 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include webrtc-sendrecv.c -pthread -I/usr/include/gstreamer-1.0 -I/usr/include/orc-0.4 -I/usr/include/gstreamer-1.0 -I/usr/include/x86_64-linux-gnu -I/usr/include/json-glib-1.0 -I/usr/include/libsoup-2.4 -I/usr/include/libxml2 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -lgstrtp-1.0 -lgstsdp-1.0 -lgstwebrtc-1.0 -lgstbase-1.0 -lgstreamer-1.0 -ljson-glib-1.0 -lsoup-2.4 -Wl,--export-dynamic -lgmodule-2.0 -pthread -lgio-2.0 -lgobject-2.0 -lglib-2.0 -o webrtc-sendrecv
+```
+```
+./webrtc-sendrecv --peer-id 2522
+```
+### `webrtc_sendrecv.py` (Python)
+```
 GST_DEBUG=3 python3 ./webrtc_sendrecv.py --our-id 1234 --peer-id <XXXX> // from https://webrtc.nirbheek.in/
 ```
 
