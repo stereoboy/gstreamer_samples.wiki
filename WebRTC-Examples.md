@@ -2,6 +2,51 @@
 # Official Example
 * https://github.com/GStreamer/gstreamer/tree/main/subprojects/gst-examples/webrtc
 
+## `signaling`
+```diff
+diff --git a/subprojects/gst-examples/webrtc/signalling/session-client.py b/subprojects/gst-examples/webrtc/signalling/session-client.py
+index d7d0f3ed64..38b3e36af7 100755
+--- a/subprojects/gst-examples/webrtc/signalling/session-client.py
++++ b/subprojects/gst-examples/webrtc/signalling/session-client.py
+@@ -27,7 +27,8 @@ PEER_ID = 'ws-test-client-' + str(uuid.uuid4())[:6]
+ 
+ sslctx = False
+ if SERVER_ADDR.startswith(('wss://', 'https://')):
+-    sslctx = ssl.create_default_context()
++    sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+     # FIXME
+     sslctx.check_hostname = False
+     sslctx.verify_mode = ssl.CERT_NONE
+@@ -45,7 +46,9 @@ def send_sdp_ice():
+     return reply
+ 
+ async def hello():
+     async with websockets.connect(SERVER_ADDR, ssl=sslctx) as ws:
+         await ws.send('HELLO ' + PEER_ID)
+         assert(await ws.recv() == 'HELLO')
+ 
+@@ -78,6 +81,7 @@ async def hello():
+ print('Our uid is {!r}'.format(PEER_ID))
+ 
+ try:
+     asyncio.get_event_loop().run_until_complete(hello())
+ except websockets.exceptions.InvalidHandshake:
+     print('Invalid handshake: are you sure this is a websockets server?\n')
+diff --git a/subprojects/gst-examples/webrtc/signalling/simple_server.py b/subprojects/gst-examples/webrtc/signalling/simple_server.py
+index 0cae633211..a627a4e203 100755
+--- a/subprojects/gst-examples/webrtc/signalling/simple_server.py
++++ b/subprojects/gst-examples/webrtc/signalling/simple_server.py
+@@ -241,7 +241,7 @@ class WebRTCSimpleServer(object):
+         # Create an SSL context to be used by the websocket server
+         print('Using TLS with keys in {!r}'.format(self.cert_path))
+         chain_pem, key_pem = self.get_ssl_certs()
+-        sslctx = ssl.create_default_context()
++        sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+         try:
+             sslctx.load_cert_chain(chain_pem, keyfile=key_pem)
+         except FileNotFoundError:
+
+```
 ## `sendrecv`
 * open https://webrtc.nirbheek.in/
   * fill 1234 on `peer id` 
