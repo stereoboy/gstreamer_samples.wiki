@@ -51,6 +51,20 @@ index 0cae633211..a627a4e203 100755
 
 ```
 ## `sendrecv`
+### `js`
+* https://github.com/GStreamer/gstreamer/blob/main/subprojects/gst-examples/webrtc/sendrecv/js
+```
+git clone https://github.com/GStreamer/gstreamer
+cd gstreamer
+git checkout 1.20.3 -b 1.20.3
+```
+```
+cd gstreamer/subprojects/gst-examples/webrtc/sendrecv/js
+```
+```
+docker build --force-rm  -f ./Dockerfile -t webserver .
+```
+### `gst`
 * open https://webrtc.nirbheek.in/
   * fill 1234 on `peer id` 
   * click checkbox `remote offerer`
