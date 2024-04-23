@@ -64,6 +64,9 @@ cd gstreamer/subprojects/gst-examples/webrtc/sendrecv/js
 ```
 docker build --force-rm  -f ./Dockerfile -t webserver .
 ```
+```
+docker  run --rm -it --net=host --privileged --name webserver webserver:latest
+```
 ### `gst`
 * open https://webrtc.nirbheek.in/
   * fill 1234 on `peer id` 
