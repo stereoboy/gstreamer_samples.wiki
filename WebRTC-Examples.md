@@ -2,7 +2,10 @@
 # Official Example
 * https://github.com/GStreamer/gstreamer/tree/main/subprojects/gst-examples/webrtc
 
-## `signaling`
+## `signalling`
+```
+cd gstreamer/subprojects/gst-examples/webrtc/signalling/
+```
 ```diff
 diff --git a/subprojects/gst-examples/webrtc/signalling/session-client.py b/subprojects/gst-examples/webrtc/signalling/session-client.py
 index d7d0f3ed64..38b3e36af7 100755
