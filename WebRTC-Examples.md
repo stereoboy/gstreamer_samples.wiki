@@ -50,7 +50,16 @@ index 0cae633211..a627a4e203 100755
          except FileNotFoundError:
 
 ```
-## `sendrecv`
+```
+./simple_server.py --disable-ssl
+```
+## `sendrecv` (remote only)
+* open https://webrtc.nirbheek.in/
+  * fill 1234 on `peer id` 
+  * click checkbox `remote offerer`
+  * copy the numbers in `Our id is XXXX`
+## `sendrecv` (localhost only)
+
 ### `js`
 * https://github.com/GStreamer/gstreamer/blob/main/subprojects/gst-examples/webrtc/sendrecv/js
 ```
@@ -67,11 +76,9 @@ docker build --force-rm  -f ./Dockerfile -t webserver .
 ```
 docker  run --rm -it --net=host --privileged --name webserver webserver:latest
 ```
+* open chrome, `http://localhost`
 ### `gst`
-* open https://webrtc.nirbheek.in/
-  * fill 1234 on `peer id` 
-  * click checkbox `remote offerer`
-  * copy the numbers in `Our id is XXXX`
+
 
 * https://github.com/GStreamer/gstreamer/blob/main/subprojects/gst-examples/webrtc/sendrecv/gst/webrtc_sendrecv.py
 ```
@@ -94,6 +101,9 @@ make
 ./webrtc-sendrecv --peer-id 2522
 ```
 ### `webrtc_sendrecv.py` (Python)
+```
+python3 ./webrtc_sendrecv.py --our-id 1234 --peer-id 1 --server ws://127.0.0.1:8443
+```
 ```
 GST_DEBUG=3 python3 ./webrtc_sendrecv.py --our-id 1234 --peer-id <XXXX> // from https://webrtc.nirbheek.in/
 ```
