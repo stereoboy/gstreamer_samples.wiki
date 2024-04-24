@@ -58,6 +58,66 @@ index 0cae633211..a627a4e203 100755
   * fill 1234 on `peer id` 
   * click checkbox `remote offerer`
   * copy the numbers in `Our id is XXXX`
+
+## `sendrecv`
+```
+cd gstreamer/subprojects/gst-examples/webrtc/sendrecv/js
+
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout selfsigned.key -out selfsigned.crt
+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+...+......+........+.+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+.............+........+....+...+...+..............+.+..+....+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+......+...+.+............+........+.+......+...+....................+.+.....+.+.....+......................+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*............+...+........+.........+.+......+.....+...................+..+...+....+......+......+...+..+....+.....+.+........+...+............+.+......+.........+..+..........+.....+...+......+................+...+.........+......+......+...+...........+......+...+......+.........+......+.+...+..+...+......+.......+............+..+...+.......+.....+...+......+.+......+.................+.......+........+.+..+...+.........+.......+.....+.........+....+......+..+.............+.....+............+.........+.+...+......+.....+.............+..+...+............+....+.....+....+...+..+...+....+........+...............+......+.+.....+....+.....+.+.....+...+...+.........+...+..........+..+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:KR
+State or Province Name (full name) [Some-State]:Seoul
+Locality Name (eg, city) []:Seoul
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:Crazing Lab
+Organizational Unit Name (eg, section) []:R&D 
+Common Name (e.g. server FQDN or YOUR name) []:localhost
+Email Address []:jy@wom.ai
+
+```
+```diff
+diff --git a/subprojects/gst-examples/webrtc/sendrecv/js/Dockerfile b/subprojects/gst-examples/webrtc/sendrecv/js/Dockerfile
+index 65593b5713..a6304c8e59 100644
+--- a/subprojects/gst-examples/webrtc/sendrecv/js/Dockerfile
++++ b/subprojects/gst-examples/webrtc/sendrecv/js/Dockerfile
+@@ -4,7 +4,12 @@ COPY . /usr/share/nginx/html
+ 
+ RUN sed -i 's/var default_peer_id;/var default_peer_id = 1;/g' \
+     /usr/share/nginx/html/webrtc.js
+-RUN sed -i 's/wss/ws/g' \
+-    /usr/share/nginx/html/webrtc.js
++# RUN sed -i 's/wss/ws/g' \
++#     /usr/share/nginx/html/webrtc.js
+ 
++COPY index.html /usr/share/nginx/html/index.html
++COPY webrtc.js /usr/share/nginx/html/webrtc.js
+ 
++COPY selfsigned.crt /etc/ssl/certs/selfsigned.crt
++COPY selfsigned.key /etc/ssl/private/selfsigned.key
++COPY default.conf /etc/nginx/conf.d/default.conf
+```
+```
+server {
+    listen 443 ssl;
+    server_name localhost;
+
+    ssl_certificate     /etc/ssl/certs/selfsigned.crt;
+    ssl_certificate_key /etc/ssl/private/selfsigned.key;
+
+    location / {
+        root /usr/share/nginx/html;
+        index index.html;
+    }
+```
+
 ## `sendrecv` (localhost only)
 
 ### `js`
