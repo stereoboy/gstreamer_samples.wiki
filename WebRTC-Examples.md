@@ -170,7 +170,7 @@ GST_DEBUG=3 python3 ./webrtc_sendrecv.py --our-id 1234 --peer-id <XXXX> // from 
 
 ```diff
 diff --git a/subprojects/gst-examples/webrtc/sendrecv/gst/webrtc_sendrecv.py b/subprojects/gst-examples/webrtc/sendrecv/gst/webrtc_sendrecv.py
-index 6c5442bc2c..36a314ea62 100755
+index 6c5442bc2c..12aacb7303 100755
 --- a/subprojects/gst-examples/webrtc/sendrecv/gst/webrtc_sendrecv.py
 +++ b/subprojects/gst-examples/webrtc/sendrecv/gst/webrtc_sendrecv.py
 @@ -24,11 +24,11 @@ gi.require_version('GstSdp', '1.0')
@@ -190,7 +190,21 @@ index 6c5442bc2c..36a314ea62 100755
  
  # These properties all mirror the ones in webrtc-sendrecv.c, see there for explanations
  PIPELINE_DESC = '''
-@@ -129,7 +129,7 @@ class WebRTCClient:
+@@ -100,7 +100,12 @@ class WebRTCClient:
+         await self.conn.send(msg)
+ 
+     async def connect(self):
+-        self.conn = await websockets.connect(self.server)
++
++        sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
++        # FIXME
++        sslctx.check_hostname = False
++        sslctx.verify_mode = ssl.CERT_NONE
++        self.conn = await websockets.connect(self.server, ssl=sslctx)
+         if self.our_id is None:
+             self.id_ = str(random.randrange(10, 10000))
+         else:
+@@ -129,7 +134,7 @@ class WebRTCClient:
      def on_offer_created(self, promise, _, __):
          assert(promise.wait() == Gst.PromiseResult.REPLIED)
          reply = promise.get_reply()
@@ -199,7 +213,7 @@ index 6c5442bc2c..36a314ea62 100755
          promise = Gst.Promise.new()
          print_status('Offer created, setting local description')
          self.webrtc.emit('set-local-description', offer, promise)
-@@ -152,14 +152,16 @@ class WebRTCClient:
+@@ -152,14 +157,16 @@ class WebRTCClient:
              return
  
          caps = pad.get_current_caps()
@@ -208,7 +222,7 @@ index 6c5442bc2c..36a314ea62 100755
 -        name = s.get_name()
 +        assert (caps.get_size())
 +        name = caps.to_string()
-+        print('name={}'.format(name))
++        print(f'name={name}')
          if name.startswith('video'):
              q = Gst.ElementFactory.make('queue')
              conv = Gst.ElementFactory.make('videoconvert')
@@ -220,7 +234,7 @@ index 6c5442bc2c..36a314ea62 100755
              self.pipe.sync_children_states()
              pad.link(q.get_static_pad('sink'))
              q.link(conv)
-@@ -169,7 +171,10 @@ class WebRTCClient:
+@@ -169,7 +176,10 @@ class WebRTCClient:
              conv = Gst.ElementFactory.make('audioconvert')
              resample = Gst.ElementFactory.make('audioresample')
              sink = Gst.ElementFactory.make('autoaudiosink')
@@ -232,7 +246,7 @@ index 6c5442bc2c..36a314ea62 100755
              self.pipe.sync_children_states()
              pad.link(q.get_static_pad('sink'))
              q.link(conv)
-@@ -203,7 +208,7 @@ class WebRTCClient:
+@@ -203,7 +213,7 @@ class WebRTCClient:
      def on_answer_created(self, promise, _, __):
          assert(promise.wait() == Gst.PromiseResult.REPLIED)
          reply = promise.get_reply()
@@ -241,7 +255,7 @@ index 6c5442bc2c..36a314ea62 100755
          promise = Gst.Promise.new()
          self.webrtc.emit('set-local-description', answer, promise)
          promise.interrupt()  # we don't care about the result, discard it
-@@ -308,7 +313,7 @@ def check_plugins():
+@@ -308,7 +318,7 @@ def check_plugins():
                "rtpmanager", "videotestsrc", "audiotestsrc"]
      missing = list(filter(lambda p: Gst.Registry.get().find_plugin(p) is None, needed))
      if len(missing):
@@ -249,6 +263,7 @@ index 6c5442bc2c..36a314ea62 100755
 +        print_error('Missing gstreamer plugins:{}'.format(missing))
          return False
      return True
+ 
  
 
 ```
