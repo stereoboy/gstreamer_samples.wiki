@@ -51,7 +51,25 @@ index 8ca417e..73ec662 100644
          versionCode 1
          versionName "1.0"
 ```
+## Video Sender from Desktop
 
+```diff
+diff --git a/remote/udp_streaming_stereo_jpeg_sender.sh b/remote/udp_streaming_stereo_jpeg_sender.sh
+index 1791956..21268ef 100644
+--- a/remote/udp_streaming_stereo_jpeg_sender.sh
++++ b/remote/udp_streaming_stereo_jpeg_sender.sh
+@@ -3,7 +3,7 @@
+ set -x
+ 
+ #HOST=54.193.231.0 # US server
+-HOST=127.0.0.1
++HOST=192.168.55.231
+ PORT0=5000
+ PORT1=5001
+```
+```
+remote (main)$ sh ./udp_streaming_stereo_jpeg_sender.sh
+```
 ## Trouble Shooting
 * mismatching minSdkVersion
   * https://discuss.cocos2d-x.org/t/ccconsole-cpp-738-error-undefined-reference-to-rand/25298/5
